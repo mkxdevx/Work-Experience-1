@@ -746,6 +746,23 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1052px) {
+  .hero-inner {
+    flex-direction: column-reverse;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 980px) {
+  
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
