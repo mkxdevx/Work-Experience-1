@@ -257,8 +257,9 @@ img {
 
 .close-btn {
   text-align: right;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 700;
+  color: var(--white);
 }
 
 .menu-btn span {
@@ -272,18 +273,15 @@ img {
 
 #mobile-menu {
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: 0 0 auto 0;
   border: 0;
   border-radius: 12px;
   padding: 24px;
-  width: min(80vw, 350px);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  background: var(--white);
+  width: 100%;
+  height: auto;
+  background: color-mix(in srgb, var(--ink) 90%, transparent);
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
-  translate: 100% 0;
+  translate: 0 -100%;
   transition:
     translate 0.3s ease-out,
     display 0.3s allow-discrete,
@@ -291,22 +289,15 @@ img {
 }
 
 #mobile-menu ul {
-  margin-top: 40px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  align-items: center;
+  gap: 18px;
 }
 
 #mobile-menu a {
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 28px;
-  font-weight: 700;
-}
-
-#mobile-menu .btn {
-  margin-top: 24px;
-
+  color: var(--white);
+  font-weight: 700; 
 }
 
 #mobile-menu:popover-open {
@@ -315,7 +306,7 @@ img {
 
 @starting-style {
   #mobile-menu:popover-open {
-    translate: 100% 0;
+    translate: 0 -100%;
   }
 }
 
@@ -339,6 +330,10 @@ img {
     background: rgba(0, 0, 0, 0);
     backdrop-filter: blur(0);
   }
+}
+
+body:has(#mobile-menu:popover-open) {
+  overflow: hidden;
 }
 
 /* Home hero */
@@ -883,15 +878,8 @@ img {
 
 @media (max-width: 855px) {
   .playbook-grid {
-    grid-template-columns: none;
+    grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-  }
-  .card img {
-    max-width: 100%;
   }
 }
 
