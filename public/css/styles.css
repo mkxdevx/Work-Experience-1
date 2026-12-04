@@ -21,7 +21,12 @@
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 400;
   font-size: 17px;
   line-height: 1.6;
@@ -159,7 +164,13 @@ img {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--ink) 50%, var(--ink) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--ink) 50%,
+    var(--ink) 100%
+  );
 }
 
 .nav-links {
@@ -178,7 +189,7 @@ img {
 }
 
 .nav-links a:hover,
-.nav-links a[aria-current='page'] {
+.nav-links a[aria-current="page"] {
   color: var(--orange-dark);
 }
 
@@ -193,7 +204,13 @@ img {
 }
 
 .site-header--home .logo-mark {
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--white) 50%, var(--white) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--white) 50%,
+    var(--white) 100%
+  );
 }
 
 .site-header--home .container {
@@ -226,6 +243,97 @@ img {
 .site-header--home .nav-links .btn {
   margin-left: 12px;
   padding: 10px 20px;
+}
+
+/* Burger menu */
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.close-btn {
+  text-align: right;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.menu-btn span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--white);
+  margin-bottom: 8px;
+  border-radius: 2px;
+}
+
+#mobile-menu {
+  position: fixed;
+  inset: 0 0 auto 0;
+  border: 0;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  height: auto;
+  background: color-mix(in srgb, var(--ink) 90%, transparent);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  translate: 0 -100%;
+  transition:
+    translate 0.3s ease-out,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+
+#mobile-menu ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+#mobile-menu a {
+  color: var(--white);
+  font-weight: 700; 
+}
+
+#mobile-menu:popover-open {
+  translate: 0 0;
+}
+
+@starting-style {
+  #mobile-menu:popover-open {
+    translate: 0 -100%;
+  }
+}
+
+#mobile-menu::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  transition:
+    background 0.3s ease-out,
+    backdrop-filter 0.3s ease-out,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+
+#mobile-menu:popover-open::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+}
+
+@starting-style {
+  #mobile-menu:popover-open::backdrop {
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+body:has(#mobile-menu:popover-open) {
+  overflow: hidden;
 }
 
 /* Home hero */
@@ -339,7 +447,7 @@ img {
 }
 
 .check-list li::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 6px;
@@ -458,7 +566,7 @@ img {
 }
 
 .icon-dot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 13px;
   border-radius: 50%;
@@ -746,6 +854,35 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1090px) {
+  .hero-inner {
+    flex-direction: column-reverse;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 980px) {
+  .site-header--home .nav-links {
+    display: none;
+  }
+  .menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 855px) {
+  .playbook-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -753,6 +890,10 @@ img {
 
   h2 {
     font-size: 30px;
+  }
+
+  .hero-media {
+    width: 100%;
   }
 
   .section {
