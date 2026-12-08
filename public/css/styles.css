@@ -802,6 +802,11 @@ body:has(#mobile-menu:popover-open) {
   margin: 0;
 }
 
+/* .company-field {
+  position: absolute;
+  left: -9999px;
+} */
+
 /* Footer */
 
 .site-footer {
