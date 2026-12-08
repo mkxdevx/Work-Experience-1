@@ -1,5 +1,22 @@
 /* Calico Media marketing site */
 
+@font-face {
+  font-display: swap;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/inter-v20-latin/inter-v20-latin-regular.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/inter-v20-latin/inter-v20-latin-700.woff2") format("woff2");
+}
+
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;
@@ -17,23 +34,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-@font-face {
-  font-display: swap;
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400;
-  src: url("../fonts/inter-v20-latin/inter-v20-latin-regular.woff2")
-    format("woff2");
-}
-
-@font-face {
-  font-display: swap;
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 700;
-  src: url("../fonts/inter-v20-latin/inter-v20-latin-700.woff2") format("woff2");
 }
 
 body {
