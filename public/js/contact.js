@@ -1,6 +1,10 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('Contact form script loaded');
+});
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
