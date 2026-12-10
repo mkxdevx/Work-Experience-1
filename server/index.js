@@ -1,25 +1,32 @@
-const path = require('path');
-const express = require('express');
-const { sendToSupport } = require('./support');
+const path = require("path");
+const express = require("express");
+const { sendToSupport } = require("./support");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
+app.use(
+  express.static(path.join(__dirname, "..", "public"), {
+    extensions: ["html"],
+  }),
+);
 
-app.post('/contact', (req, res) => {
-  const name = (req.body.name || '').trim();
-  const email = (req.body.email || '').trim();
-  const message = (req.body.message || '').trim();
-  const company = (req.body.company || '').trim();
+app.post("/contact", (req, res) => {
+  const name = (req.body.name || "").trim();
+  const email = (req.body.email || "").trim();
+  const message = (req.body.message || "").trim();
+  const company = req.body.company || null;
 
   if (!name || !email || !message) {
-    return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
+    return res.status(400).json({
+      ok: false,
+      error: "Please fill in your name, email and message.",
+    });
   }
-  if (company) {
-    return res.status(400).json({ ok: false, error: 'Spam detected.' });
+  if (company && company.length > 0) {
+    return res.status(200).json({ ok: true }).end();
   }
 
   sendToSupport({ name, email, message });

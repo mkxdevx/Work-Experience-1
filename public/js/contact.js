@@ -10,30 +10,27 @@ form.addEventListener('submit', async (event) => {
   statusEl.className = 'form-status';
 
   const data = Object.fromEntries(new FormData(form));
-   console.log(data);
 
-  // try {
-  //   const response = await fetch('/contact', {
-  //     method: 'POST',
-  //     headers: { 'Content-Type': 'application/json' },
-  //     body: JSON.stringify(data),
-  //   });
-  //   if(response.data.company) {
-  //     throw new Error('Spam detected.');
-  //   }
-  //   const result = await response.json();
+  try {
+    const response = await fetch('/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
 
-  //   if (!result.ok) {
-  //     throw new Error(result.error || 'Something went wrong.');
-  //   }
+    const result = await response.json();
 
-  //   form.reset();
-  //   statusEl.textContent = "Thanks, we'll be in touch within one business day.";
-  //   statusEl.classList.add('form-status--success');
-  // } catch (error) {
-  //   statusEl.textContent = error.message || 'Something went wrong. Please email hello@calicomedia.co instead.';
-  //   statusEl.classList.add('form-status--error');
-  // } finally {
-  //   button.disabled = false;
-  // }
+    if (!result.ok) {
+      throw new Error(result.error || 'Something went wrong.');
+    }
+
+    form.reset();
+    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+    statusEl.classList.add('form-status--success');
+  } catch (error) {
+    statusEl.textContent = error.message || 'Something went wrong. Please email hello@calicomedia.co instead.';
+    statusEl.classList.add('form-status--error');
+  } finally {
+    button.disabled = false;
+  }
 });
