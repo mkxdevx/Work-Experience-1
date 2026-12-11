@@ -17,7 +17,8 @@ app.post("/contact", (req, res) => {
   const name = (req.body.name || "").trim();
   const email = (req.body.email || "").trim();
   const message = (req.body.message || "").trim();
-  const company = req.body.company || null;
+  const company = (req.body.company || "").trim();
+  const timeToSubmitMs = req.body.timeToSubmitMs;
 
   if (!name || !email || !message) {
     return res.status(400).json({
@@ -25,7 +26,7 @@ app.post("/contact", (req, res) => {
       error: "Please fill in your name, email and message.",
     });
   }
-  if (company && company.length > 0) {
+  if (company || timeToSubmitMs < 3000) {
     return res.status(200).json({ ok: true }).end();
   }
 
